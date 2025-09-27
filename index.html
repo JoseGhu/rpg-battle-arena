@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RPG Battle Arena</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body>
+  <div class="game-container">
+    <!-- Cabeçalho do jogo -->
+    <header class="game-header">
+      <h1>⚔️ RPG Battle Arena</h1>
+      <div class="game-mode">
+        <button id="arenaMode" class="mode-btn active">Modo Arena</button>
+        <button id="storyMode" class="mode-btn">Modo História</button>
+      </div>
+    </header>
+
+    <!-- Modo Arena -->
+    <div id="arenaModeContent" class="game-content">
+      <!-- Seleção de personagens -->
+      <div class="character-selection">
+        <div class="player-selection">
+          <h2>👤 Jogador 1</h2>
+          <div class="character-cards">
+            <div class="char-card" data-class="Cavaleiro">
+              <div class="char-image">
+                <img src="assets/images/Cavaleiro.png" alt="Cavaleiro" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                <div class="char-emoji">⚔️</div>
+              </div>
+              <h3>Cavaleiro</h3>
+              <p>Vida: 100 | Ataque: 10 | Defesa: 8</p>
+              <div class="skills">
+                <span>🛡️ Defensor</span>
+                <span>⚔️ Equilibrado</span>
+              </div>
+            </div>
+            
+            <div class="char-card" data-class="Ninja">
+              <div class="char-image">
+                <img src="assets/images/Ninja.png" alt="Ninja" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                <div class="char-emoji">🥷</div>
+              </div>
+              <h3>Ninja</h3>
+              <p>Vida: 80 | Ataque: 25 | Defesa: 5</p>
+              <div class="skills">
+                <span>🥷 Ágil</span>
+                <span>💥 Ofensivo</span>
+              </div>
+            </div>
+            
+            <div class="char-card" data-class="Mago">
+              <div class="char-image">
+                <img src="assets/images/Mago.png" alt="Mago" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                <div class="char-emoji">🔮</div>
+              </div>
+              <h3>Mago</h3>
+              <p>Vida: 70 | Ataque: 30 | Defesa: 3</p>
+              <div class="skills">
+                <span>🔮 Mágico</span>
+                <span>✨ Poderoso</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vs-separator">
+          <span>VS</span>
+        </div>
+
+        <div class="enemy-selection">
+          <h2>👹 Inimigo</h2>
+          <div class="character-cards">
+            <div class="char-card" data-class="LittleMonster">
+              <div class="char-image">
+                <img src="assets/images/Little Monster.png" alt="Little Monster" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                <div class="char-emoji">👹</div>
+              </div>
+              <h3>Little Monster</h3>
+              <p>Vida: 40 | Ataque: 4 | Defesa: 4</p>
+              <div class="skills">
+                <span>🐾 Rápido</span>
+                <span>🦷 Mordedor</span>
+              </div>
+            </div>
+            
+            <div class="char-card" data-class="BigMonster">
+              <div class="char-image">
+                <img src="assets/images/Big Monster.png" alt="Big Monster" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                <div class="char-emoji">👺</div>
+              </div>
+              <h3>Big Monster</h3>
+              <p>Vida: 120 | Ataque: 16 | Defesa: 6</p>
+              <div class="skills">
+                <span>💪 Forte</span>
+                <span>👊 Poderoso</span>
+              </div>
+            </div>
+            
+            <div class="char-card" data-class="Dragon">
+              <div class="char-image">
+                <img src="assets/images/Dragão.png" alt="Dragão" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                <div class="char-emoji">🐉</div>
+              </div>
+              <h3>Dragão</h3>
+              <p>Vida: 150 | Ataque: 20 | Defesa: 10</p>
+              <div class="skills">
+                <span>🔥 Fogo</span>
+                <span>🐉 Lendário</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button id="startFightBtn" class="start-btn">🎯 Iniciar Batalha</button>
+    </div>
+
+    <!-- Modo História -->
+    <div id="storyModeContent" class="game-content hidden">
+      <div class="story-container">
+        <div class="story-progress">
+          <div class="chapter active">1</div>
+          <div class="chapter">2</div>
+          <div class="chapter">3</div>
+          <div class="chapter">4</div>
+          <div class="chapter">5</div>
+        </div>
+        
+        <div class="story-text">
+          <h2>Capítulo 1: O Chamado da Aventura</h2>
+          <p>Você é um herói em busca de glória. Derrote os monstros e salve o reino!</p>
+          <button id="startStoryBtn" class="start-btn">📖 Iniciar História</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Área de batalha -->
+    <div id="battleArea" class="battle-area hidden">
+      <div class="battle-ui">
+        <div class="player-ui">
+          <div class="char-info">
+            <div class="level-badge">Nv. <span id="playerLevel">1</span></div>
+            <div class="xp-bar">
+              <div class="xp-fill" style="width: 0%"></div>
+              <span class="xp-text">0/100</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="turn-indicator">
+          <div id="turnDisplay" class="turn-display">Sua vez!</div>
+        </div>
+
+        <div class="enemy-ui">
+          <div class="char-info">
+            <div class="level-badge">Nv. <span id="enemyLevel">1</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="battle-field">
+        <div id="playerChar" class="battle-char player">
+          <div class="char-sprite">
+            <img id="playerSprite" src="assets/images/Cavaleiro.png" alt="Jogador" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <div class="char-emoji">⚔️</div>
+          </div>
+          <div class="lifebar">
+            <div class="bar" style="width: 100%;"></div>
+            <span class="hp-text">100/100</span>
+          </div>
+          <div class="mana-bar">
+            <div class="mana-fill" style="width: 100%;"></div>
+            <span class="mana-text">100/100</span>
+          </div>
+          <strong class="name">Herói</strong>
+        </div>
+
+        <div class="battle-center">
+          <div class="battle-log" id="battleLog">
+            <div class="log-entry">A batalha começou!</div>
+          </div>
+        </div>
+
+        <div id="enemyChar" class="battle-char enemy">
+          <div class="char-sprite">
+            <img id="enemySprite" src="assets/images/Little Monster.png" alt="Inimigo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <div class="char-emoji">👹</div>
+          </div>
+          <div class="lifebar">
+            <div class="bar" style="width: 100%;"></div>
+            <span class="hp-text">100/100</span>
+          </div>
+          <strong class="name">Inimigo</strong>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <div class="action-buttons">
+          <!-- Botões serão gerados dinamicamente -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Popup de Vitória -->
+    <div id="victoryPopup" class="popup hidden">
+      <div class="popup-content victory">
+        <div class="popup-header">
+          <h2>🎉 Vitória!</h2>
+        </div>
+        <div class="popup-body">
+          <div class="victory-stats">
+            <div class="stat">
+              <span class="stat-label">EXP Ganha:</span>
+              <span class="stat-value" id="expGained">+50</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Ouro:</span>
+              <span class="stat-value" id="goldGained">+25</span>
+            </div>
+          </div>
+          <div class="level-up" id="levelUpMessage" style="display: none;">
+            <div class="level-up-badge">⬆️ Nível Up!</div>
+            <p>Novas habilidades desbloqueadas!</p>
+          </div>
+        </div>
+        <div class="popup-footer">
+          <button id="nextBattleBtn" class="popup-btn primary">Próxima Batalha</button>
+          <button id="backToMenuBtn" class="popup-btn secondary">Menu Principal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/classes.js"></script>
+  <script src="assets/js/game.js"></script>
+</body>
+</html>
